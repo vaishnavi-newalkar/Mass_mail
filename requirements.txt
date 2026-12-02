@@ -30,7 +30,8 @@ beautifulsoup4==4.12.2
 email-validator==2.0.0.post2
 
 celery==5.2.7
-redis==5.0.0
+redis>=6.1.0
+packaging
 
 requests==2.31
 PyJWT==2.8.0

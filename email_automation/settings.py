@@ -116,6 +116,9 @@ if DEBUG:
 
 else: 
     CELERY_BROKER_URL = env('REDIS_PROD_HOST').strip()
+    if CELERY_BROKER_URL.startswith('rediss://') and 'ssl_cert_reqs' not in CELERY_BROKER_URL:
+        sep = '&' if '?' in CELERY_BROKER_URL else '?'
+        CELERY_BROKER_URL = f"{CELERY_BROKER_URL}{sep}ssl_cert_reqs=CERT_NONE"
 
 
 CELERY_ACCEPT_CONTENT = ['application/json']
